@@ -1,0 +1,190 @@
+============================================
+Comment text around tokens
+============================================
+
+glass_lantern
+
+Every lamp needs a wick. (see below!)
+[OBJECT:ITEM]
+
+---
+
+(source_file
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (bracket_statement
+    (parameter_list
+      (declaration)
+      (separator)
+      (reference))))
+
+============================================
+Declaration without parameters
+============================================
+
+[BRASS_FITTINGS]
+
+---
+
+(source_file
+  (bracket_statement
+    (parameter_list
+      (declaration))))
+
+============================================
+Words, numbers and references
+============================================
+
+[LAMP:ITEM_LAMP:-3:brass lamp:brass lamps]
+
+---
+
+(source_file
+  (bracket_statement
+    (parameter_list
+      (declaration)
+      (separator)
+      (reference)
+      (separator)
+      (number)
+      (separator)
+      (string)
+      (separator)
+      (string))))
+
+============================================
+Punctuation in a text parameter
+============================================
+
+[DESCRIPTION:A lamp (small; "dented") that burns oil_2 at 50% - why?!]
+
+---
+
+(source_file
+  (bracket_statement
+    (parameter_list
+      (declaration)
+      (separator)
+      (string))))
+
+============================================
+Quoted tiles
+============================================
+
+[TILE:':']
+[TILE:']']
+[TILE:'x']
+[TILE:15]
+
+---
+
+(source_file
+  (bracket_statement
+    (parameter_list
+      (declaration)
+      (separator)
+      (string)))
+  (bracket_statement
+    (parameter_list
+      (declaration)
+      (separator)
+      (string)))
+  (bracket_statement
+    (parameter_list
+      (declaration)
+      (separator)
+      (string)))
+  (bracket_statement
+    (parameter_list
+      (declaration)
+      (separator)
+      (number))))
+
+============================================
+Argument references
+============================================
+
+[CV_NEW_TAG:!ARG1:2NOSE]
+
+---
+
+(source_file
+  (bracket_statement
+    (parameter_list
+      (declaration)
+      (separator)
+      (reference)
+      (separator)
+      (reference))))
+
+============================================
+Unit suffix
+============================================
+
+[VOLUME_mB:250]
+
+---
+
+(source_file
+  (bracket_statement
+    (parameter_list
+      (declaration)
+      (separator)
+      (number))))
+
+============================================
+Empty parameters
+============================================
+
+[LAMP::brass:]
+
+---
+
+(source_file
+  (bracket_statement
+    (parameter_list
+      (declaration)
+      (separator)
+      (separator)
+      (string)
+      (separator))))
+
+============================================
+Several tokens on a line
+============================================
+
+[OIL:1][WICK:COTTON] trailing remark
+
+---
+
+(source_file
+  (bracket_statement
+    (parameter_list
+      (declaration)
+      (separator)
+      (number)))
+  (bracket_statement
+    (parameter_list
+      (declaration)
+      (separator)
+      (reference)))
+  (comment)
+  (comment))
+
+============================================
+Unclosed token
+:error
+============================================
+
+[OIL:1
+[WICK]
+
+---
+
+(source_file)

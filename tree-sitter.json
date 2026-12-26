@@ -1,0 +1,27 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "dfraw",
+      "camelcase": "Dfraw",
+      "scope": "source.dfraw",
+      "path": ".",
+      "file-types": ["dfraw"],
+      "injection-regex": "^dfraw$",
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Dwarf Fortress raw files grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "JellyApple102"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-dfraw"
+    }
+  }
+}
